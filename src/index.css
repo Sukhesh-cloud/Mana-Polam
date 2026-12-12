@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Telugu', sans-serif;
+  }
+
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Soft warm sage-stone light theme (replaces stark pure white surfaces) */
+html:not(.dark) .bg-white {
+  background-color: #f3f6ef;
+}
+html:not(.dark) .bg-white\/95 {
+  background-color: rgb(243 246 239 / 0.95);
+}
+html:not(.dark) .bg-white\/80 {
+  background-color: rgb(243 246 239 / 0.85);
+}
+html:not(.dark) .bg-white\/60 {
+  background-color: rgb(243 246 239 / 0.72);
+}
+
+/* Safe padding for Android gesture navigation bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
